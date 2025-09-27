@@ -1,0 +1,2 @@
+﻿namespace Ujet.Application.FunctionalTests;
+

@@ -1,0 +1,17 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Ujet.Domain.Entities.Configuration;
+
+namespace Ujet.Infrastructure.Data.Configurations;
+internal class BranchConfiguration : IEntityTypeConfiguration<Branch>
+{
+    public void Configure(EntityTypeBuilder<Branch> builder)
+    {
+        builder.Property(b => b.Name).IsRequired().HasMaxLength(100);
+        builder.Property(b => b.Address).HasMaxLength(200);
+        builder.Property(b => b.ContactNumber).HasMaxLength(20);
+        builder.Property(b => b.Email).HasMaxLength(100);
+        builder.Property(b => b.TimeZone).HasMaxLength(50);
+        builder.Property(b => b.CurrencyCode).HasMaxLength(10);
+    }
+}

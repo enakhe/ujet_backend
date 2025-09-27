@@ -1,0 +1,18 @@
+﻿using Ujet.Domain.Entities.Administrator;
+using Ujet.Domain.Entities.Configuration;
+
+namespace Ujet.Application.Common.Interfaces;
+public interface IApplicationDbContext
+{
+    DbSet<Permission> Permissions { get; set; }
+
+    DbSet<RolePermission> RolePermissions { get; set; }
+
+    DbSet<AuditLog> AuditLogs { get; set; }
+
+    DbSet<AuditLogDetail> AuditLogDetails { get; set; }
+
+    DbSet<Branch> Branches { get; set; }
+
+    Task<int> SaveChangesAsync(CancellationToken cancellationToken);
+}

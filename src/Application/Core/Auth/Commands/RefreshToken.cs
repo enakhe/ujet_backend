@@ -1,0 +1,23 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Ujet.Application.Common.DTOs.Auth;
+using Ujet.Application.Common.Interfaces.Auth;
+
+namespace Ujet.Application.Core.Auth.Commands;
+
+public record RefreshTokenCommand : IRequest<TokenResponseDto>
+{
+    [Required]
+    public required string RefreshToken { get; set; }
+}
+
+public class RefreshTokenCommandHandler(IAuthService authService) : IRequestHandler<RefreshTokenCommand, TokenResponseDto>
+{
+    private readonly IAuthService _authService = authService;
+
+    public async Task<TokenResponseDto> Handle(RefreshTokenCommand request, CancellationToken cancellationToken)
+    {
+        var tokenResponse = await _authService.RefreshTokenAsync(request.RefreshToken);
+
+        return tokenResponse ?? throw new InvalidOperationException("Failed to refresh token. Please try again.");
+    }
+}
